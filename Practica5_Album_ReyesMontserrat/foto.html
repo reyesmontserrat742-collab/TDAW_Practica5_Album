@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Práctica 5 — Álbum de fotos (JS + eventos)</title>
+  <link rel="stylesheet" href="styles/foto.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Álbum de fotos</h1>
+    <p class="subtitle">Haz clic en cualquier miniatura para verla en grande.</p>
+  </header>
+
+  <main>
+    <!-- Vista del álbum: contenedor de miniaturas -->
+    <section id="album-view" aria-label="galería de miniaturas"></section>
+
+    <!-- Vista modal: oculta por defecto -->
+    <section id="modal-view"
+             role="dialog"
+             aria-modal="true"
+             aria-hidden="true"
+             aria-label="visualización ampliada de la fotografía">
+      <!-- La imagen se inserta dinámicamente -->
+      <button id="close-btn" class="visually-hidden" aria-label="cerrar">×</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Práctica 5 • IPN UPII Tlaxcala — Desarrollo de Aplicaciones Web</small>
+  </footer>
+
+  <script src="js/foto-list.js"></script>
+  <script src="js/foto.js"></script>
+</body>
+</html>

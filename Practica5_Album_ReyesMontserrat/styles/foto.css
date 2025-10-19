@@ -1,0 +1,87 @@
+/* =============================================
+   Práctica 5: foto.css
+   Estructura: #album-view (grid de miniaturas)
+               #modal-view (overlay modal, oculto por defecto)
+   ============================================= */
+
+/* Reset mínimo y tipografía */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif; line-height: 1.5; }
+.site-header, .site-footer { text-align:center; padding: 1rem; }
+.subtitle { margin-top: -0.5rem; color:#666; }
+
+/* -------- Vista del álbum -------- */
+#album-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  display:block;
+}
+.thumb:hover, .thumb:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+  outline: none;
+}
+
+/* -------- Vista modal (overlay) -------- */
+#modal-view {
+  position: absolute; /* se reubica con JS usando window.pageYOffset */
+  left: 0; top: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.85);
+  display: none;               /* Oculta por defecto */
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 9999;
+}
+
+#modal-view.is-visible {
+  display: flex;
+}
+
+#modal-view img {
+  max-width: 92vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Desactivar el scroll del body cuando el modal está abierto */
+.no-scroll {
+  overflow: hidden;
+}
+
+/* Accesibilidad mínima para botón de cierre (para lectores de pantalla) */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+  border: 0; padding: 0; margin: 0;
+}
+
+/* Pequeño toque responsivo */
+@media (min-width: 1200px) {
+  #album-view { gap: 16px; }
+}
